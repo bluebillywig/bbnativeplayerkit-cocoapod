@@ -350,6 +350,7 @@ extern "C" {
 @import CoreFoundation;
 @import Foundation;
 @import GoogleCast;
+@import ObjectiveC;
 @import UIKit;
 @import bbnativeshared;
 #endif
@@ -374,11 +375,34 @@ extern "C" {
 
 #if defined(__OBJC__)
 
+@class NSString;
+@class NSNumber;
+/// The ad that an ad callback of <code>BBNativePlayerViewDelegate</code> is about. A value that is not known is
+/// nil, never a default. The fields and their rules are the same on Android (<code>BBAdData</code>).
+/// A class because the delegate protocol is <code>@objc</code>. Objective-C cannot see <code>Int?</code>, <code>Double?</code> or the
+/// enum, so it reads the <code>NSNumber</code> and <code>String</code> variants.
+SWIFT_CLASS("_TtC17BBNativePlayerKit8BBAdData")
+@interface BBAdData : NSObject
+/// The ad id, nil when the ad has none or an empty one.
+@property (nonatomic, readonly, copy) NSString * _Nullable adId;
+/// <code>adPosition</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable adPositionNumber;
+/// <code>totalAds</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable totalAdsNumber;
+/// <code>podIndex</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable podIndexNumber;
+/// <code>timeOffset</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable timeOffsetNumber;
+/// <code>adBreakType</code> for Objective-C: “preroll”, “midroll” or “postroll”, nil when not known.
+@property (nonatomic, readonly, copy) NSString * _Nullable adBreakTypeString;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
 @class CALayer;
 @class NSCoder;
 @class UIGestureRecognizer;
 @class UITouch;
-@class NSString;
 /// PlayerView used to play media from the Blue Billywig OVP
 SWIFT_CLASS("_TtC17BBNativePlayerKit18BBNativePlayerView")
 @interface BBNativePlayerView : UIView <UIGestureRecognizerDelegate>
@@ -397,17 +421,17 @@ SWIFT_CLASS("_TtC17BBNativePlayerKit18BBNativePlayerView")
 @interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <AVRoutePickerViewDelegate>
 @end
 
-@class BbnativesharedEventName;
-@interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <BbnativesharedEventListenerInterface>
-- (void)onEventEventType:(BbnativesharedEventName * _Nonnull)eventType data:(NSDictionary<NSString *, id> * _Nullable)data;
-@end
-
 @class AVPlayerViewController;
 @protocol UIViewControllerTransitionCoordinator;
 @interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <AVPlayerViewControllerDelegate>
 /// :nodoc:
 - (void)playerViewController:(AVPlayerViewController * _Nonnull)playerViewController willBeginFullScreenPresentationWithAnimationCoordinator:(id <UIViewControllerTransitionCoordinator> _Nonnull)coordinator;
 - (void)playerViewController:(AVPlayerViewController * _Nonnull)playerViewController willEndFullScreenPresentationWithAnimationCoordinator:(id <UIViewControllerTransitionCoordinator> _Nonnull)coordinator;
+@end
+
+@class BbnativesharedEventName;
+@interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <BbnativesharedEventListenerInterface>
+- (void)onEventEventType:(BbnativesharedEventName * _Nonnull)eventType data:(NSDictionary<NSString *, id> * _Nullable)data;
 @end
 
 @class NSBundle;
@@ -627,6 +651,48 @@ SWIFT_PROTOCOL("_TtP17BBNativePlayerKit26BBNativePlayerViewDelegate_")
 /// \param playerView UIView
 ///
 - (void)bbNativePlayerViewWithDidTriggerAdFinished:(BBNativePlayerView * _Nonnull)playerView;
+/// An ad was loaded. Called instead of <code>bbNativePlayerView(didTriggerAdLoaded:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdLoaded:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad was started. Called instead of <code>bbNativePlayerView(didTriggerAdStarted:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdStarted:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the first quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile1:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile1:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the second quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile2:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile2:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the third quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile3:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile3:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad finished. Called instead of <code>bbNativePlayerView(didTriggerAdFinished:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdFinished:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
 /// An ads have finished
 /// \param playerView UIView
 ///
@@ -1183,6 +1249,7 @@ extern "C" {
 @import CoreFoundation;
 @import Foundation;
 @import GoogleCast;
+@import ObjectiveC;
 @import UIKit;
 @import bbnativeshared;
 #endif
@@ -1207,11 +1274,34 @@ extern "C" {
 
 #if defined(__OBJC__)
 
+@class NSString;
+@class NSNumber;
+/// The ad that an ad callback of <code>BBNativePlayerViewDelegate</code> is about. A value that is not known is
+/// nil, never a default. The fields and their rules are the same on Android (<code>BBAdData</code>).
+/// A class because the delegate protocol is <code>@objc</code>. Objective-C cannot see <code>Int?</code>, <code>Double?</code> or the
+/// enum, so it reads the <code>NSNumber</code> and <code>String</code> variants.
+SWIFT_CLASS("_TtC17BBNativePlayerKit8BBAdData")
+@interface BBAdData : NSObject
+/// The ad id, nil when the ad has none or an empty one.
+@property (nonatomic, readonly, copy) NSString * _Nullable adId;
+/// <code>adPosition</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable adPositionNumber;
+/// <code>totalAds</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable totalAdsNumber;
+/// <code>podIndex</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable podIndexNumber;
+/// <code>timeOffset</code> for Objective-C, nil when not known.
+@property (nonatomic, readonly, strong) NSNumber * _Nullable timeOffsetNumber;
+/// <code>adBreakType</code> for Objective-C: “preroll”, “midroll” or “postroll”, nil when not known.
+@property (nonatomic, readonly, copy) NSString * _Nullable adBreakTypeString;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
 @class CALayer;
 @class NSCoder;
 @class UIGestureRecognizer;
 @class UITouch;
-@class NSString;
 /// PlayerView used to play media from the Blue Billywig OVP
 SWIFT_CLASS("_TtC17BBNativePlayerKit18BBNativePlayerView")
 @interface BBNativePlayerView : UIView <UIGestureRecognizerDelegate>
@@ -1230,17 +1320,17 @@ SWIFT_CLASS("_TtC17BBNativePlayerKit18BBNativePlayerView")
 @interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <AVRoutePickerViewDelegate>
 @end
 
-@class BbnativesharedEventName;
-@interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <BbnativesharedEventListenerInterface>
-- (void)onEventEventType:(BbnativesharedEventName * _Nonnull)eventType data:(NSDictionary<NSString *, id> * _Nullable)data;
-@end
-
 @class AVPlayerViewController;
 @protocol UIViewControllerTransitionCoordinator;
 @interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <AVPlayerViewControllerDelegate>
 /// :nodoc:
 - (void)playerViewController:(AVPlayerViewController * _Nonnull)playerViewController willBeginFullScreenPresentationWithAnimationCoordinator:(id <UIViewControllerTransitionCoordinator> _Nonnull)coordinator;
 - (void)playerViewController:(AVPlayerViewController * _Nonnull)playerViewController willEndFullScreenPresentationWithAnimationCoordinator:(id <UIViewControllerTransitionCoordinator> _Nonnull)coordinator;
+@end
+
+@class BbnativesharedEventName;
+@interface BBNativePlayerView (SWIFT_EXTENSION(BBNativePlayerKit)) <BbnativesharedEventListenerInterface>
+- (void)onEventEventType:(BbnativesharedEventName * _Nonnull)eventType data:(NSDictionary<NSString *, id> * _Nullable)data;
 @end
 
 @class NSBundle;
@@ -1460,6 +1550,48 @@ SWIFT_PROTOCOL("_TtP17BBNativePlayerKit26BBNativePlayerViewDelegate_")
 /// \param playerView UIView
 ///
 - (void)bbNativePlayerViewWithDidTriggerAdFinished:(BBNativePlayerView * _Nonnull)playerView;
+/// An ad was loaded. Called instead of <code>bbNativePlayerView(didTriggerAdLoaded:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdLoaded:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad was started. Called instead of <code>bbNativePlayerView(didTriggerAdStarted:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdStarted:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the first quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile1:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile1:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the second quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile2:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile2:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad reached the third quartile. Called instead of <code>bbNativePlayerView(didTriggerAdQuartile3:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdQuartile3:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
+/// An ad finished. Called instead of <code>bbNativePlayerView(didTriggerAdFinished:)</code>, which is only called when this
+/// method is not implemented.
+/// \param playerView UIView
+///
+/// \param ad The ad, see <code>BBAdData</code>
+///
+- (void)bbNativePlayerViewWithDidTriggerAdFinished:(BBNativePlayerView * _Nonnull)playerView ad:(BBAdData * _Nonnull)ad;
 /// An ads have finished
 /// \param playerView UIView
 ///

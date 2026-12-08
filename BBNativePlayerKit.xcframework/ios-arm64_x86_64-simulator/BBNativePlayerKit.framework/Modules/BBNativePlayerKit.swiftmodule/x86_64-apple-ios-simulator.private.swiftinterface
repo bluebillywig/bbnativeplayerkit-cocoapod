@@ -99,6 +99,12 @@ extension BBNativePlayerKit.BBNativePlayerView {
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdQuartile2 playerView: BBNativePlayerKit.BBNativePlayerView)
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdQuartile3 playerView: BBNativePlayerKit.BBNativePlayerView)
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdFinished playerView: BBNativePlayerKit.BBNativePlayerView)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdLoaded playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdStarted playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdQuartile1 playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdQuartile2 playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdQuartile3 playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
+  @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdFinished playerView: BBNativePlayerKit.BBNativePlayerView, ad: BBNativePlayerKit.BBAdData)
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAllAdsCompleted playerView: BBNativePlayerKit.BBNativePlayerView)
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(playerView: BBNativePlayerKit.BBNativePlayerView, didTriggerResize width: Swift.Int, height: Swift.Int)
   @objc @_Concurrency.MainActor optional func bbNativePlayerView(didTriggerAdSwipeLeft playerView: BBNativePlayerKit.BBNativePlayerView)
@@ -283,6 +289,40 @@ extension BBNativePlayerKit.BBNativeRendererView : @preconcurrency bbnativeshare
 extension BBNativePlayerKit.BBNativeRendererView : BBNativePlayerKit.BBNativePlayerViewDelegate {
   @_Concurrency.MainActor @objc dynamic public func bbNativePlayerView(playerView: BBNativePlayerKit.BBNativePlayerView, didSetupWithJsonUrl url: Swift.String?)
 }
+public enum BBAdBreakType : Swift.String, Swift.Sendable {
+  case preroll
+  case midroll
+  case postroll
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class BBAdData : ObjectiveC.NSObject, @unchecked Swift.Sendable {
+  @objc final public let adId: Swift.String?
+  final public let adPosition: Swift.Int?
+  final public let totalAds: Swift.Int?
+  final public let podIndex: Swift.Int?
+  final public let timeOffset: Swift.Double?
+  final public let adBreakType: BBNativePlayerKit.BBAdBreakType?
+  @objc final public var adPositionNumber: Foundation.NSNumber? {
+    @objc get
+  }
+  @objc final public var totalAdsNumber: Foundation.NSNumber? {
+    @objc get
+  }
+  @objc final public var podIndexNumber: Foundation.NSNumber? {
+    @objc get
+  }
+  @objc final public var timeOffsetNumber: Foundation.NSNumber? {
+    @objc get
+  }
+  @objc final public var adBreakTypeString: Swift.String? {
+    @objc get
+  }
+  @objc deinit
+}
 @_hasMissingDesignatedInitializers @_Concurrency.MainActor public class BBNativePlayer {
   @_Concurrency.MainActor public static func createPlayerView(uiViewController: UIKit.UIViewController, frame: CoreFoundation.CGRect, jsonUrl: Swift.String, options: [Swift.String : Any]?) -> BBNativePlayerKit.BBNativePlayerView
   @_Concurrency.MainActor public static func createPlayerView(uiViewController: UIKit.UIViewController, frame: CoreFoundation.CGRect, jsonUrl: Swift.String) -> BBNativePlayerKit.BBNativePlayerView
@@ -369,6 +409,9 @@ extension BBNativePlayerKit.BBNativeRendererViewController : @preconcurrency bbn
 }
 extension BBNativePlayerKit.BBNativePlayerAPI : Swift.Sendable {}
 extension BBNativePlayerKit.ChromeCastHelper : Swift.Sendable {}
+extension BBNativePlayerKit.BBAdBreakType : Swift.Equatable {}
+extension BBNativePlayerKit.BBAdBreakType : Swift.Hashable {}
+extension BBNativePlayerKit.BBAdBreakType : Swift.RawRepresentable {}
 extension BBNativePlayerKit.BBNativePlayer : Swift.Sendable {}
 extension BBNativePlayerKit.BBNativeRenderer : Swift.Sendable {}
 extension BBNativePlayerKit.BBNativeShorts : Swift.Sendable {}
