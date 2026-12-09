@@ -6,7 +6,7 @@ The Blue Billywig Native Player Kit is an iOS SDK for playing video content from
 
 - Native video playback using AVFoundation
 - Pre-roll, mid-roll, and post-roll advertising via Google IMA
-- Chromecast support (with and without Bluetooth)
+- Chromecast support
 - Picture-in-Picture and AirPlay
 - Vertical video / Shorts playback
 - Renderer views for custom ad-focused layouts
@@ -16,7 +16,7 @@ The Blue Billywig Native Player Kit is an iOS SDK for playing video content from
 
 ## Requirements
 
-- iOS 14.0+
+- iOS 16.0+ (8.65 and earlier: iOS 14.0+)
 - Swift 5+
 - Xcode 15.0+
 
@@ -35,10 +35,10 @@ The Blue Billywig Native Player Kit is an iOS SDK for playing video content from
 
 The package has two library products:
 
-- `BlueBillywigNativePlayerKit-iOS`: Google Cast with Bluetooth.
-- `BlueBillywigNativePlayerKit-iOS-NoBluetooth`: Google Cast without Bluetooth. Casting works over the local network and `NSBluetoothAlwaysUsageDescription` is not needed.
+- `BlueBillywigNativePlayerKit-iOS`: the default.
+- `BlueBillywigNativePlayerKit-iOS-NoBluetooth`: kept for apps that adopted it in 8.63-8.65. Since 8.66 it is identical to the default: Google Cast 4.8.1 and later uses no Bluetooth, so `NSBluetoothAlwaysUsageDescription` is not needed with either product.
 
-Add exactly one product, never both. Each one embeds its own `GoogleCast.framework`. The `<version>-no-bluetooth` branches are deprecated and 8.64 is the last version that gets one. Pinned to such a branch? Switch to the `-NoBluetooth` product with Exact Version 8.63.2 or later, or a version rule that floats. The package brings the shared module, Google IMA, Google User Messaging Platform and Google Cast, so you do not add those yourself.
+Add exactly one product, never both. The `<version>-no-bluetooth` branches are deprecated and 8.64 is the last version that gets one. Pinned to such a branch? Switch to the `-NoBluetooth` product with Exact Version 8.63.2 or later, or a version rule that floats. The package brings the shared module, Google IMA, Google User Messaging Platform and Google Cast, so you do not add those yourself.
 
 For the full steps, see the [Getting Started guide](https://bluebillywig.github.io/bbnativeplayersdk/ios_documentation/Getting%20Started/GettingStarted.html).
 
