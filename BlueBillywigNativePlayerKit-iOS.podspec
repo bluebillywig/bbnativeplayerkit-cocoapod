@@ -3,7 +3,7 @@ Pod::Spec.new do |spec|
 
 
   spec.name         = "BlueBillywigNativePlayerKit-iOS"
-  spec.version          = '8.65.2'
+  spec.version          = '8.65.3'
   spec.summary      = "iOS SDK for playing Blue Billywig video content with native playback"
 
   spec.description  = <<-DESC
