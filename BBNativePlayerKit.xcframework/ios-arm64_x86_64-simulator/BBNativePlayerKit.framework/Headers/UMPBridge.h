@@ -7,7 +7,8 @@
 //
 //  Bridge for Google User Messaging Platform (UMP) SDK.
 //  Removes compile-time dependency by using runtime class lookups.
-//  Supports both UMP 2.x and 3.x with automatic version detection.
+//  Supports UMP 2.x and 3.x. UMP 3.x keeps the 2.x Objective-C class names, so both
+//  resolve through the 2.x lookup path.
 //
 
 #import <Foundation/Foundation.h>
@@ -46,7 +47,8 @@ typedef NS_ENUM(NSInteger, UMPBridgeDebugGeography) {
  * @brief Bridge for Google User Messaging Platform (UMP) SDK.
  *
  * This bridge removes compile-time dependency on UMP SDK by using runtime class lookups.
- * Supports both UMP 2.x and 3.x with automatic version detection.
+ * Supports UMP 2.x and 3.x. UMP 3.x keeps the 2.x Objective-C class names, so both
+ * resolve through the 2.x lookup path.
  *
  * @discussion All methods ensure execution on main thread. Completion handlers are called on main thread.
  *
